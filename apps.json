@@ -28,8 +28,14 @@
         "Split-per-ABI signed releases for fast in-place updates"
       ],
       "screenshots": [
-        { "label": "All-in-One Tools Hub (Dark Mode)", "src": "./assets/screenshots/toolbox-hub.png" },
-        { "label": "ToolBox Pro Overview Banner", "src": "./assets/screenshots/toolbox-banner.png" }
+        { "label": "Tools Hub (Light Mode)", "src": "./assets/screenshots/toolbox-home-light.jpg" },
+        { "label": "Expense Tracker", "src": "./assets/screenshots/toolbox-expenses.jpg" },
+        { "label": "PDF & Documents Hub", "src": "./assets/screenshots/toolbox-pdf-hub.jpg" },
+        { "label": "Entertainment Tracker", "src": "./assets/screenshots/toolbox-entertainment.jpg" },
+        { "label": "Password Generator & Vault", "src": "./assets/screenshots/toolbox-password-vault.jpg" },
+        { "label": "Finance Calculators", "src": "./assets/screenshots/toolbox-finance-tools.jpg" },
+        { "label": "Tools Hub (Dark Mode)", "src": "./assets/screenshots/toolbox-hub.png" },
+        { "label": "ToolBox Pro Banner", "src": "./assets/screenshots/toolbox-banner.png" }
       ]
     },
     {
