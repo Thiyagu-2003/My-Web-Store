@@ -1,0 +1,80 @@
+{
+  "storeName": "BuildDrop",
+  "storeTagline": "Direct, ad-free Android releases straight from the developer.",
+  "developer": "Thiyagu",
+  "apps": [
+    {
+      "id": "toolbox-pro",
+      "name": "ToolBox Pro",
+      "tagline": "All-in-one offline utility suite, finance tracker & notes.",
+      "category": "Utilities",
+      "accent": "#EA580C",
+      "icon": "toolbox",
+      "featured": true,
+      "releasesRepo": "Thiyagu-2003/ToolBox-Pro-Releases",
+      "packageId": "com.utility.app.utility_tool",
+      "minAndroid": "Android 7.0+",
+      "privacyUrl": "",
+      "description": "A fast, offline-first toolkit with calculators, unit & currency converters, expense tracker, encrypted password vault, PDF & image tools, entertainment watchlist, and selective AES-256 encrypted backups.",
+      "features": [
+        "100% offline-first core tools with zero accounts required",
+        "Encrypted Password Vault & selective .tbpbackup exports",
+        "Modern Backup Status card with scheduled Drive reminders",
+        "Expense tracker, budgets, PDF scanner, OCR & QR toolkit",
+        "Split-per-ABI signed releases for fast in-place updates"
+      ],
+      "screenshots": [
+        { "label": "All-in-One Tools Hub", "src": "" },
+        { "label": "Modern Backup & Restore", "src": "" },
+        { "label": "Expense & Finance Tracker", "src": "" },
+        { "label": "Entertainment Watchlist", "src": "" }
+      ]
+    },
+    {
+      "id": "pulse",
+      "name": "Pulse",
+      "tagline": "Your personal companion app — fast, clean & private.",
+      "category": "Productivity",
+      "accent": "#0EA5E9",
+      "icon": "pulse",
+      "featured": false,
+      "releasesRepo": "",
+      "packageId": "",
+      "minAndroid": "Android 7.0+",
+      "privacyUrl": "",
+      "description": "Add Pulse's description here and set `releasesRepo` in store/apps.json (for example: \"Thiyagu-2003/Pulse-Releases\") to automatically pull the latest APKs, version number, and changelog.",
+      "features": [
+        "Automatic latest APK sync via GitHub Releases",
+        "Direct split-ABI downloads with SHA-verified builds",
+        "Clean release notes & version history"
+      ],
+      "screenshots": [
+        { "label": "Pulse Overview", "src": "" },
+        { "label": "Activity Feed", "src": "" }
+      ]
+    },
+    {
+      "id": "video-player",
+      "name": "Video Player",
+      "tagline": "Lightweight offline media & video playback.",
+      "category": "Media",
+      "accent": "#8B5CF6",
+      "icon": "video",
+      "featured": false,
+      "releasesRepo": "",
+      "packageId": "",
+      "minAndroid": "Android 7.0+",
+      "privacyUrl": "",
+      "description": "Add your Video Player's description here and plug in its public releases repo in store/apps.json to publish new APKs automatically — just like your own Play Store.",
+      "features": [
+        "Smooth local video playback",
+        "Gesture controls for volume, brightness & seek",
+        "Add screenshots anytime in store/screenshots/"
+      ],
+      "screenshots": [
+        { "label": "Player View", "src": "" },
+        { "label": "Media Library", "src": "" }
+      ]
+    }
+  ]
+}

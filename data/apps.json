@@ -1,0 +1,313 @@
+[
+  {
+    "id": "apex-video-player",
+    "name": "Apex Video Player Pro",
+    "tagline": "Ultra-smooth 4K HDR hardware accelerated media player",
+    "packageName": "com.thiyagu.videoplayer",
+    "category": "Media & Video",
+    "developer": "Thiyagu",
+    "rating": 4.9,
+    "reviewCount": "1.4k",
+    "downloads": "25K+",
+    "version": "2.4.0",
+    "buildCode": 48,
+    "releaseDate": "Oct 8, 2026",
+    "fileSize": "19.4 MB",
+    "minAndroid": "Android 8.0+ (Oreo)",
+    "targetSdk": "Android 14 (API 34)",
+    "architecture": "arm64-v8a, armeabi-v7a",
+    "downloadUrl": "downloads/apex-video-player-v2.4.0.apk",
+    "iconColor": "linear-gradient(135deg, #FF416C 0%, #FF4B2B 100%)",
+    "iconSymbol": "play",
+    "badge": "Editor's Choice",
+    "featured": true,
+    "description": "Apex Video Player Pro is engineered for ultimate playback performance on modern Android devices. Designed with zero bloat and a fluid Material You aesthetic, it handles anything from casual clips to heavy 10-bit 4K HDR MKV files with custom subtitle tracks and multi-channel audio.",
+    "features": [
+      "Full hardware-accelerated playback for H.264, HEVC (H.265), VP9, and AV1",
+      "Seamless Picture-in-Picture (PiP) and Background Audio playback mode",
+      "Intuitive swipe gestures for volume, brightness, and seek scrub",
+      "Comprehensive subtitle styling, online subtitle fetcher, and offset sync",
+      "Custom audio booster up to 200% with built-in 10-band graphic equalizer",
+      "Amoled Black theme with adaptive dynamic accent colors"
+    ],
+    "changelog": [
+      {
+        "version": "2.4.0",
+        "date": "October 2026",
+        "highlights": [
+          "Added support for multi-track audio switching (AC3, EAC3, TrueHD)",
+          "Improved frame pacing on 120Hz and 144Hz high refresh rate screens",
+          "Fixed landscape rotation freeze on Android 14",
+          "Reduced background memory footprint by 22%"
+        ]
+      },
+      {
+        "version": "2.3.1",
+        "date": "September 2026",
+        "highlights": [
+          "Added double-tap to seek customization (5s to 30s)",
+          "Enhanced subtitle font rendering with drop shadow support",
+          "Resolved audio sync drift on Bluetooth LE headsets"
+        ]
+      }
+    ],
+    "screenshots": [
+      {
+        "caption": "Crisp 4K HDR Playback",
+        "bg": "linear-gradient(135deg, #1A1A2E, #16213E)",
+        "accent": "#FF4B2B"
+      },
+      {
+        "caption": "Gesture Controls & Audio Boost",
+        "bg": "linear-gradient(135deg, #0F2027, #203A43)",
+        "accent": "#00F2FE"
+      },
+      {
+        "caption": "PiP Mode & Background Play",
+        "bg": "linear-gradient(135deg, #2C3E50, #000000)",
+        "accent": "#4FACFE"
+      },
+      {
+        "caption": "Built-in 10-Band Equalizer",
+        "bg": "linear-gradient(135deg, #240b36, #c31432)",
+        "accent": "#F7797D"
+      }
+    ]
+  },
+  {
+    "id": "nova-task-flow",
+    "name": "Nova Task Flow",
+    "tagline": "Minimalist offline-first task manager with Pomodoro & widgets",
+    "packageName": "com.thiyagu.novatasks",
+    "category": "Productivity",
+    "developer": "Thiyagu",
+    "rating": 4.8,
+    "reviewCount": "890",
+    "downloads": "12K+",
+    "version": "1.2.1",
+    "buildCode": 14,
+    "releaseDate": "Oct 2, 2026",
+    "fileSize": "12.8 MB",
+    "minAndroid": "Android 9.0+ (Pie)",
+    "targetSdk": "Android 14 (API 34)",
+    "architecture": "Universal (all ABIs)",
+    "downloadUrl": "downloads/nova-task-flow-v1.2.1.apk",
+    "iconColor": "linear-gradient(135deg, #00B4DB 0%, #0083B0 100%)",
+    "iconSymbol": "check",
+    "badge": "Popular",
+    "featured": true,
+    "description": "Nova Task Flow helps you maintain clarity and hyper-focus. Built with an offline-first architecture, your personal tasks and notes never leave your device unless you choose encrypted local backup or WebDAV sync.",
+    "features": [
+      "Fast zero-friction task capture with natural date parsing",
+      "Built-in configurable Pomodoro Focus timer with ambient white noise",
+      "Interactive home screen glanceable widgets with instant checkbox triggers",
+      "Full Markdown support with checklist nesting and tagging",
+      "Biometric app lock support with fingerprint or face unlock"
+    ],
+    "changelog": [
+      {
+        "version": "1.2.1",
+        "date": "October 2026",
+        "highlights": [
+          "Pure AMOLED Black theme toggle added",
+          "Notification shade quick-tile for instant task creation",
+          "Fixed recurring task reminder timing in Doze battery mode"
+        ]
+      }
+    ],
+    "screenshots": [
+      {
+        "caption": "Clean Task Board",
+        "bg": "linear-gradient(135deg, #0f172a, #1e293b)",
+        "accent": "#38bdf8"
+      },
+      {
+        "caption": "Pomodoro Focus Mode",
+        "bg": "linear-gradient(135deg, #18181b, #27272a)",
+        "accent": "#f43f5e"
+      },
+      {
+        "caption": "Interactive Widgets",
+        "bg": "linear-gradient(135deg, #09090b, #1c1917)",
+        "accent": "#10b981"
+      }
+    ]
+  },
+  {
+    "id": "pixel-pulse-gallery",
+    "name": "Pixel Pulse Gallery",
+    "tagline": "Blazing fast photo gallery with encrypted private vault",
+    "packageName": "com.thiyagu.pixelpulse",
+    "category": "Tools & Utilities",
+    "developer": "Thiyagu",
+    "rating": 4.7,
+    "reviewCount": "640",
+    "downloads": "8.5K+",
+    "version": "3.0.2",
+    "buildCode": 52,
+    "releaseDate": "Sep 28, 2026",
+    "fileSize": "15.1 MB",
+    "minAndroid": "Android 8.0+ (Oreo)",
+    "targetSdk": "Android 14 (API 34)",
+    "architecture": "arm64-v8a",
+    "downloadUrl": "downloads/pixel-pulse-gallery-v3.0.2.apk",
+    "iconColor": "linear-gradient(135deg, #8A2387 0%, #E94057 50%, #F27121 100%)",
+    "iconSymbol": "image",
+    "badge": "Updated",
+    "featured": false,
+    "description": "A lightweight, ad-free alternative to bloated stock gallery apps. Pixel Pulse provides instant thumbnail generation even with 50,000+ photos, lossless image compression, and an AES-256 encrypted hidden vault.",
+    "features": [
+      "Lightning-fast media indexing with custom SQLite virtual table caching",
+      "Hidden AES-256 encrypted Safe Vault protected by biometrics",
+      "In-app batch image compression (reduce size up to 80% without visible loss)",
+      "Exif metadata viewer & scrubber to protect photo privacy before sharing",
+      "Support for Ultra HDR, RAW (.dng), and animated GIF/WebP files"
+    ],
+    "changelog": [
+      {
+        "version": "3.0.2",
+        "date": "September 2026",
+        "highlights": [
+          "Ultra HDR photo rendering engine for Android 14+ displays",
+          "Improved thumbnail scroll smoothness with Glide v5 pipeline",
+          "Fixed bug where deleted items remained visible in recents cache"
+        ]
+      }
+    ],
+    "screenshots": [
+      {
+        "caption": "Fluid Grid Browsing",
+        "bg": "linear-gradient(135deg, #111827, #1f2937)",
+        "accent": "#ec4899"
+      },
+      {
+        "caption": "Encrypted Biometric Vault",
+        "bg": "linear-gradient(135deg, #1e1b4b, #312e81)",
+        "accent": "#8b5cf6"
+      },
+      {
+        "caption": "Lossless Photo Compression",
+        "bg": "linear-gradient(135deg, #064e3b, #047857)",
+        "accent": "#34d399"
+      }
+    ]
+  },
+  {
+    "id": "airbeam-direct",
+    "name": "AirBeam Direct Share",
+    "tagline": "High-speed Wi-Fi Direct file transfers with zero internet",
+    "packageName": "com.thiyagu.airbeam",
+    "category": "Tools & Utilities",
+    "developer": "Thiyagu",
+    "rating": 4.9,
+    "reviewCount": "1.1k",
+    "downloads": "18K+",
+    "version": "1.5.0",
+    "buildCode": 22,
+    "releaseDate": "Sep 20, 2026",
+    "fileSize": "8.7 MB",
+    "minAndroid": "Android 8.0+ (Oreo)",
+    "targetSdk": "Android 14 (API 34)",
+    "architecture": "Universal",
+    "downloadUrl": "downloads/airbeam-direct-v1.5.0.apk",
+    "iconColor": "linear-gradient(135deg, #0575E6 0%, #00F260 100%)",
+    "iconSymbol": "share",
+    "badge": "High Speed",
+    "featured": true,
+    "description": "Send gigabytes of movies, APKs, or full photo albums between your Android phone, Windows PC, or another Android device at speeds up to 70 MB/s without eating up your mobile data.",
+    "features": [
+      "Ultra-fast Wi-Fi Direct and Local Area Network peer-to-peer transport",
+      "Integrated browser web server: transfer to and from any PC without installing apps",
+      "Transfer full folders and multi-gigabyte files with auto-resume",
+      "No file size caps and zero cloud uploads — 100% private local transmission",
+      "QR code instant pairing system"
+    ],
+    "changelog": [
+      {
+        "version": "1.5.0",
+        "date": "September 2026",
+        "highlights": [
+          "Redesigned Web Receiver portal for desktop browsers",
+          "Pushed maximum socket throughput from 42 MB/s to 68 MB/s",
+          "Fixed hotspot auto-shutdown timeout issue on Samsung OneUI 6"
+        ]
+      }
+    ],
+    "screenshots": [
+      {
+        "caption": "Instant QR Device Pairing",
+        "bg": "linear-gradient(135deg, #0f172a, #0284c7)",
+        "accent": "#38bdf8"
+      },
+      {
+        "caption": "Blazing 70MB/s Transfers",
+        "bg": "linear-gradient(135deg, #064e3b, #059669)",
+        "accent": "#10b981"
+      },
+      {
+        "caption": "Browser Direct Connect",
+        "bg": "linear-gradient(135deg, #312e81, #4338ca)",
+        "accent": "#818cf8"
+      }
+    ]
+  },
+  {
+    "id": "retro-synth-runner",
+    "name": "Retro Synth Runner",
+    "tagline": "Adrenaline-fueled 120 FPS cyberpunk arcade runner",
+    "packageName": "com.thiyagu.synthrunner",
+    "category": "Games",
+    "developer": "Thiyagu",
+    "rating": 4.9,
+    "reviewCount": "2.2k",
+    "downloads": "35K+",
+    "version": "1.0.5",
+    "buildCode": 9,
+    "releaseDate": "Oct 5, 2026",
+    "fileSize": "48.2 MB",
+    "minAndroid": "Android 7.0+ (Nougat)",
+    "targetSdk": "Android 14 (API 34)",
+    "architecture": "arm64-v8a",
+    "downloadUrl": "downloads/retro-synth-runner-v1.0.5.apk",
+    "iconColor": "linear-gradient(135deg, #f12711 0%, #f5af19 100%)",
+    "iconSymbol": "gamepad",
+    "badge": "Top Free Game",
+    "featured": true,
+    "description": "Speed through neon-drenched futuristic highways dodging obstacles to the beat of an original synthwave soundtrack. Supports gamepad controllers, 120Hz refresh rates, and offline high-score tournaments.",
+    "features": [
+      "Ultra-fluid 60 FPS / 120 FPS physics and rendering engine",
+      "Original 8-track retrowave and synthwave soundtrack with dynamic bpm",
+      "Full Bluetooth gamepad and controller support (Xbox, DualShock, generic HID)",
+      "Zero pay-to-win mechanics — unlock all hovercrafts purely via skill",
+      "Low battery consumption mode for extended gaming sessions"
+    ],
+    "changelog": [
+      {
+        "version": "1.0.5",
+        "date": "October 2026",
+        "highlights": [
+          "Introduced 'Neo Tokyo Midnight' bonus level",
+          "Added haptic feedback vibration on collision near-misses",
+          "Improved controller trigger calibration on Android 14"
+        ]
+      }
+    ],
+    "screenshots": [
+      {
+        "caption": "High Speed Neon Race",
+        "bg": "linear-gradient(135deg, #2e0854, #ff007f)",
+        "accent": "#00f0ff"
+      },
+      {
+        "caption": "Dynamic Synth Soundtrack",
+        "bg": "linear-gradient(135deg, #1a002c, #7928ca)",
+        "accent": "#ff0080"
+      },
+      {
+        "caption": "Gamepad Controller Support",
+        "bg": "linear-gradient(135deg, #0b0c10, #1f2833)",
+        "accent": "#66fcf1"
+      }
+    ]
+  }
+]

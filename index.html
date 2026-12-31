@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BuildDrop — Personal Android App Store</title>
+  <meta name="description" content="Direct, ad-free Android APK releases with automatic version updates." />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-2: #f1f3f6;
+      --border: #e2e6ed;
+      --text: #111827;
+      --muted: #5b6474;
+      --accent: #ea580c;
+      --success: #16a34a;
+      --radius: 20px;
+      --shadow: 0 8px 28px rgba(17, 24, 39, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b0e14;
+      --surface: #141923;
+      --surface-2: #1c2331;
+      --border: #263042;
+      --text: #f3f4f6;
+      --muted: #98a2b3;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 68px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      cursor: pointer;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #ea580c, #f97316);
+      color: #fff;
+      display: grid;
+      place-items: center;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      max-width: 420px;
+      justify-content: flex-end;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      max-width: 320px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 9px 14px 9px 38px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .search-box input:focus { border-color: var(--accent); }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover { border-color: var(--accent); }
+
+    main { padding: 28px 0 60px; }
+
+    /* Hero / Featured */
+    .featured {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .featured h1 {
+      font-size: clamp(26px, 4vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .featured p {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 18px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 13px;
+      font-size: 14px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s, opacity 0.15s;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover { opacity: 0.92; }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover { border-color: var(--accent); }
+
+    .featured-meta {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .meta-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .meta-label { color: var(--muted); }
+    .meta-val { font-weight: 700; }
+
+    /* Filters */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-head h2 {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .pill {
+      padding: 7px 14px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .pill.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    /* App Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .app-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .app-title { font-size: 17px; font-weight: 800; line-height: 1.2; }
+    .app-cat { font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+    .app-desc { font-size: 13.5px; color: var(--muted); flex: 1; }
+
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .badge.live {
+      color: var(--success);
+      border: 1px solid color-mix(in srgb, var(--success) 35%, transparent);
+    }
+
+    /* Detail Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      position: relative;
+    }
+
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      margin-bottom: -36px;
+    }
+
+    .detail-header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 18px;
+      padding-right: 46px;
+    }
+
+    .detail-header .app-icon { width: 72px; height: 72px; border-radius: 20px; }
+    .detail-header h2 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+    .detail-header p { color: var(--muted); font-size: 14px; margin-top: 2px; }
+
+    .dl-panel {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin: 18px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .dl-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .shots {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 6px 0 12px;
+      margin: 8px 0 16px;
+    }
+
+    .shot {
+      min-width: 170px;
+      height: 300px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 14px;
+    }
+
+    .detail-block { margin-top: 18px; }
+    .detail-block h3 {
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .feature-list li svg { color: var(--success); margin-top: 3px; flex-shrink: 0; }
+
+    .changelog {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 13px;
+      white-space: pre-wrap;
+      color: var(--muted);
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 720px) {
+      .featured { grid-template-columns: 1fr; padding: 20px; }
+      .nav { flex-wrap: wrap; height: auto; padding: 12px 0; }
+      .nav-actions { max-width: 100%; width: 100%; }
+      .search-box { max-width: 100%; }
+      .detail-header { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand" onclick="closeModal()">
+        <div class="brand-mark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+            <path d="M17.5 14v7M14 17.5h7"/>
+          </svg>
+        </div>
+        <span id="storeName">BuildDrop</span>
+      </div>
+      <div class="nav-actions">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input id="searchInput" type="search" placeholder="Search apps..." />
+        </div>
+        <button id="themeBtn" class="icon-btn" title="Toggle theme" aria-label="Toggle theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="featuredSection"></section>
+
+    <div class="section-head">
+      <h2>All Apps</h2>
+      <div id="categoryPills" class="pills"></div>
+    </div>
+
+    <div id="appsGrid" class="grid"></div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span id="footerText">Direct signed Android APK releases · Updated automatically from GitHub Releases.</span>
+    </div>
+  </footer>
+
+  <!-- App Detail Modal -->
+  <div id="modalBackdrop" class="modal-backdrop" onclick="if (event.target === this) closeModal()">
+    <div class="modal" id="modalContent"></div>
+  </div>
+
+  <script>
+    const ICONS = {
+      toolbox: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`,
+      pulse: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>`,
+      video: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>`,
+      default: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/></svg>`,
+    };
+
+    const CHECK_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+
+    const state = {
+      config: null,
+      releases: {},
+      category: 'All',
+      query: '',
+    };
+
+    const CACHE_TTL_MS = 10 * 60 * 1000;
+
+    function formatBytes(bytes) {
+      if (!bytes || bytes <= 0) return '';
+      const mb = bytes / (1024 * 1024);
+      return mb >= 1 ? `${mb.toFixed(1)} MB` : `${(bytes / 1024).toFixed(0)} KB`;
+    }
+
+    function formatDate(iso) {
+      if (!iso) return '—';
+      try {
+        return new Date(iso).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+      } catch {
+        return '—';
+      }
+    }
+
+    function pickRecommendedApk(assets = []) {
+      const apks = assets.filter(a => a.name.toLowerCase().endsWith('.apk'));
+      return (
+        apks.find(a => a.name.includes('arm64-v8a')) ||
+        apks.find(a => !a.name.includes('x86')) ||
+        apks[0] ||
+        null
+      );
+    }
+
+    function apkLabel(name) {
+      if (name.includes('arm64-v8a')) return 'arm64-v8a (Recommended)';
+      if (name.includes('armeabi-v7a')) return 'armeabi-v7a (32-bit)';
+      if (name.includes('x86_64')) return 'x86_64 (Emulator)';
+      return name;
+    }
+
+    async function fetchLatestRelease(repo) {
+      if (!repo) return null;
+      const cacheKey = `gh_rel_${repo}`;
+      try {
+        const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+        if (cached && Date.now() - cached.ts < CACHE_TTL_MS) {
+          return cached.data;
+        }
+      } catch {}
+
+      try {
+        const res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`);
+        if (!res.ok) return null;
+        const data = await res.json();
+        try {
+          localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data }));
+        } catch {}
+        return data;
+      } catch {
+        return null;
+      }
+    }
+
+    function appIconHtml(app) {
+      const svg = ICONS[app.icon] || ICONS.default;
+      return `<div class="app-icon" style="background:${app.accent || '#ea580c'}">${svg}</div>`;
+    }
+
+    function renderFeatured() {
+      const el = document.getElementById('featuredSection');
+      const featured = state.config.apps.find(a => a.featured) || state.config.apps[0];
+      if (!featured) { el.innerHTML = ''; return; }
+      const rel = state.releases[featured.id];
+      const rec = rel ? pickRecommendedApk(rel.assets) : null;
+      const version = rel ? rel.tag_name : 'Latest';
+      const updated = rel ? formatDate(rel.published_at) : 'Auto-synced';
+      const size = rec ? formatBytes(rec.size) : '—';
+
+      el.innerHTML = `
+        <div class="featured">
+          <div>
+            <div class="eyebrow">Featured Release · ${featured.category}</div>
+            <h1>${featured.name}</h1>
+            <p>${featured.description}</p>
+            <div class="hero-actions">
+              ${rec
+                ? `<a class="btn btn-primary" href="${rec.browser_download_url}" target="_blank" rel="noopener">Download APK (${version})</a>`
+                : `<button class="btn btn-primary" onclick="openApp('${featured.id}')">View App</button>`
+              }
+              <button class="btn btn-secondary" onclick="openApp('${featured.id}')">Screenshots &amp; Details</button>
+            </div>
+          </div>
+          <div class="featured-meta">
+            <div class="meta-row"><span class="meta-label">Version</span><span class="meta-val">${version}</span></div>
+            <div class="meta-row"><span class="meta-label">Updated</span><span class="meta-val">${updated}</span></div>
+            <div class="meta-row"><span class="meta-label">Recommended APK</span><span class="meta-val">${size}</span></div>
+            <div class="meta-row"><span class="meta-label">Compatibility</span><span class="meta-val">${featured.minAndroid || 'Android 7.0+'}</span></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPills() {
+      const cats = ['All', ...new Set(state.config.apps.map(a => a.category))];
+      document.getElementById('categoryPills').innerHTML = cats.map(c => `
+        <button class="pill ${c === state.category ? 'active' : ''}" onclick="setCategory('${c}')">${c}</button>
+      `).join('');
+    }
+
+    function renderGrid() {
+      const q = state.query.trim().toLowerCase();
+      const filtered = state.config.apps.filter(a => {
+        const matchCat = state.category === 'All' || a.category === state.category;
+        const matchQ = !q || a.name.toLowerCase().includes(q) || a.tagline.toLowerCase().includes(q) || a.category.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      const grid = document.getElementById('appsGrid');
+      if (!filtered.length) {
+        grid.innerHTML = `<div style="color:var(--muted);padding:24px 0;">No apps match your search.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(app => {
+        const rel = state.releases[app.id];
+        const rec = rel ? pickRecommendedApk(rel.assets) : null;
+        const badge = rel
+          ? `<span class="badge live">${rel.tag_name}</span>`
+          : `<span class="badge">${app.releasesRepo ? 'No release yet' : 'Coming soon'}</span>`;
+        const size = rec ? formatBytes(rec.size) : '';
+        return `
+          <article class="card" onclick="openApp('${app.id}')">
+            <div class="card-top">
+              ${appIconHtml(app)}
+              <div>
+                <div class="app-title">${app.name}</div>
+                <div class="app-cat">${app.category} · ${app.minAndroid || 'Android 7.0+'}</div>
+              </div>
+            </div>
+            <div class="app-desc">${app.tagline}</div>
+            <div class="card-foot">
+              ${badge}
+              <span style="font-size:12.5px;font-weight:700;color:var(--accent);">${rec ? `Get APK · ${size}` : 'Details ›'}</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openApp(id) {
+      const app = state.config.apps.find(a => a.id === id);
+      if (!app) return;
+      const rel = state.releases[id];
+      const apks = rel ? rel.assets.filter(a => a.name.toLowerCase().endsWith('.apk')) : [];
+      const rec = pickRecommendedApk(apks);
+
+      const shotsHtml = (app.screenshots || []).map(s => `
+        <div class="shot">
+          ${s.src ? `<img src="${s.src}" alt="${s.label}" loading="lazy" />` : `<div>${s.label}</div>`}
+        </div>
+      `).join('');
+
+      const dlHtml = rel && apks.length
+        ? `
+          <div class="dl-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;">
+              <strong>Latest Release: ${rel.tag_name}</strong>
+              <span style="color:var(--muted);">Updated ${formatDate(rel.published_at)}</span>
+            </div>
+            <div class="dl-buttons">
+              ${apks.map(a => `
+                <a class="btn ${rec && a.name === rec.name ? 'btn-primary' : 'btn-secondary'}" href="${a.browser_download_url}" target="_blank" rel="noopener">
+                  ${apkLabel(a.name)} · ${formatBytes(a.size)}
+                </a>
+              `).join('')}
+            </div>
+          </div>`
+        : `
+          <div class="dl-panel">
+            <div style="font-size:13.5px;color:var(--muted);">
+              ${app.releasesRepo
+                ? `No published releases found yet on <code>${app.releasesRepo}</code>.`
+                : `Set <code>releasesRepo</code> for <strong>${app.name}</strong> in <code>store/apps.json</code> to enable automatic APK downloads.`
+              }
+            </div>
+          </div>`;
+
+      document.getElementById('modalContent').innerHTML = `
+        <button class="icon-btn modal-close" onclick="closeModal()" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+        <div class="detail-header">
+          ${appIconHtml(app)}
+          <div>
+            <h2>${app.name}</h2>
+            <p>${app.tagline}</p>
+          </div>
+        </div>
+
+        ${dlHtml}
+
+        ${shotsHtml ? `<div class="detail-block"><h3>Screenshots</h3><div class="shots">${shotsHtml}</div></div>` : ''}
+
+        <div class="detail-block">
+          <h3>About this app</h3>
+          <p style="font-size:14px;color:var(--muted);">${app.description}</p>
+        </div>
+
+        ${(app.features || []).length ? `
+          <div class="detail-block">
+            <h3>Highlights</h3>
+            <ul class="feature-list">
+              ${app.features.map(f => `<li>${CHECK_SVG}<span>${f}</span></li>`).join('')}
+            </ul>
+          </div>` : ''}
+
+        ${rel && rel.body ? `
+          <div class="detail-block">
+            <h3>What's New (${rel.tag_name})</h3>
+            <div class="changelog">${rel.body.replace(/</g, '&lt;')}</div>
+          </div>` : ''}
+
+        ${app.privacyUrl ? `
+          <div class="detail-block">
+            <a class="btn btn-secondary" href="${app.privacyUrl}" target="_blank" rel="noopener">Privacy Policy</a>
+          </div>` : ''}
+      `;
+
+      document.getElementById('modalBackdrop').classList.add('open');
+      location.hash = `app=${app.id}`;
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+      if (location.hash.startsWith('#app=')) history.replaceState(null, '', location.pathname);
+    }
+
+    function setCategory(cat) {
+      state.category = cat;
+      renderPills();
+      renderGrid();
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem('store_theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+      document.getElementById('themeBtn').addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        localStorage.setItem('store_theme', next);
+      });
+    }
+
+    async function boot() {
+      initTheme();
+      const res = await fetch('./apps.json');
+      state.config = await res.json();
+      document.getElementById('storeName').textContent = state.config.storeName || 'Apps';
+      document.getElementById('footerText').textContent = `${state.config.storeTagline || ''} · Updated automatically from GitHub Releases.`;
+
+      renderFeatured();
+      renderPills();
+      renderGrid();
+
+      document.getElementById('searchInput').addEventListener('input', e => {
+        state.query = e.target.value;
+        renderGrid();
+      });
+
+      await Promise.all(
+        state.config.apps.map(async app => {
+          state.releases[app.id] = await fetchLatestRelease(app.releasesRepo);
+        })
+      );
+
+      renderFeatured();
+      renderGrid();
+
+      const match = location.hash.match(/^#app=([^&]+)/);
+      if (match) openApp(match[1]);
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    boot();
+  </script>
+</body>
+</html>

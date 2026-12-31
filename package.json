@@ -1,0 +1,19 @@
+{
+  "name": "builddrop",
+  "version": "1.0.0",
+  "description": "BuildDrop — Personal Play Store-style web hub for direct, ad-free Android APK releases synced from GitHub Releases.",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx -y serve -p 3000 .",
+    "dev": "npx -y serve -p 3000 ."
+  },
+  "keywords": [
+    "android",
+    "apk",
+    "playstore",
+    "app-store",
+    "web-store"
+  ],
+  "author": "Thiyagu",
+  "license": "MIT"
+}
