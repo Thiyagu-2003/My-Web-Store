@@ -1,6 +1,6 @@
 {
   "storeName": "BuildDrop",
-  "storeTagline": "Direct, ad-free Android releases straight from the developer.",
+  "storeTagline": "Direct, ad-free Android & desktop releases straight from the developer.",
   "developer": "Thiyagu",
   "apps": [
     {
@@ -11,10 +11,13 @@
       "accent": "#EA580C",
       "icon": "toolbox",
       "iconSrc": "./assets/icons/toolbox-pro.png",
+      "iconBg": "#0B1120",
+      "iconScale": 1.15,
       "featured": true,
       "releasesRepo": "Thiyagu-2003/ToolBox-Pro-Releases",
       "packageId": "com.utility.app.utility_tool",
       "minAndroid": "Android 7.0+",
+      "platforms": ["Android", "Windows", "Linux", "Web"],
       "privacyUrl": "",
       "description": "A fast, offline-first toolkit with calculators, unit & currency converters, expense tracker, encrypted password vault, PDF & image tools, entertainment watchlist, and selective AES-256 encrypted backups.",
       "features": [
@@ -34,45 +37,53 @@
     {
       "id": "pulse",
       "name": "Pulse",
-      "tagline": "Your personal companion app — fast, clean & private.",
-      "category": "Productivity",
-      "accent": "#0EA5E9",
+      "tagline": "Sleek cross-platform music player built for speed & focus.",
+      "category": "Media",
+      "accent": "#8B5CF6",
       "icon": "pulse",
       "iconSrc": "./assets/icons/pulse.png",
+      "iconBg": "#0B0D14",
+      "iconScale": 1.0,
       "featured": false,
-      "releasesRepo": "",
+      "releasesRepo": "Thiyagu-2003/Pulse-Releases",
       "packageId": "",
-      "minAndroid": "Android 7.0+",
+      "minAndroid": "Android 7.0+ · Windows x64",
+      "platforms": ["Android", "Windows", "Linux", "Web"],
       "privacyUrl": "",
-      "description": "Add Pulse's description here and set `releasesRepo` in store/apps.json (for example: \"Thiyagu-2003/Pulse-Releases\") to automatically pull the latest APKs, version number, and changelog.",
+      "description": "Pulse is a clean, lightweight music player available on Android and Windows with smooth playback, modern dark UI, and direct release updates synced automatically from GitHub.",
       "features": [
-        "Automatic latest APK sync via GitHub Releases",
-        "Direct split-ABI downloads with SHA-verified builds",
-        "Clean release notes & version history"
+        "Cross-platform support for Android & Windows desktop",
+        "Crisp dark-first player interface with zero ads",
+        "Split-ABI Android APKs + portable Windows x64 ZIP",
+        "Direct signed updates straight from GitHub Releases"
       ],
       "screenshots": [
-        { "label": "Pulse Overview", "src": "" },
-        { "label": "Activity Feed", "src": "" }
+        { "label": "Now Playing", "src": "" },
+        { "label": "Library & Playlists", "src": "" }
       ]
     },
     {
       "id": "video-player",
-      "name": "Video Player",
-      "tagline": "Lightweight offline media & video playback.",
+      "name": "OpenPlay Video Player",
+      "tagline": "Modern Material 3 video player for Android.",
       "category": "Media",
-      "accent": "#8B5CF6",
+      "accent": "#6366F1",
       "icon": "video",
       "iconSrc": "./assets/icons/video-player.png",
+      "iconBg": "#0E111A",
+      "iconScale": 1.08,
       "featured": false,
-      "releasesRepo": "",
+      "releasesRepo": "Thiyagu-2003/OpenPlay-Releases",
       "packageId": "",
       "minAndroid": "Android 7.0+",
+      "platforms": ["Android"],
       "privacyUrl": "",
-      "description": "Add your Video Player's description here and plug in its public releases repo in store/apps.json to publish new APKs automatically — just like your own Play Store.",
+      "description": "OpenPlay is a fast, native Kotlin video player featuring a modern Material 3 UI, smooth local playback, and gesture controls — updated directly via GitHub Releases.",
       "features": [
-        "Smooth local video playback",
-        "Gesture controls for volume, brightness & seek",
-        "Add screenshots anytime in store/screenshots/"
+        "Modern Material 3 redesign built natively in Kotlin",
+        "Smooth local video playback with gesture controls",
+        "Universal + split-per-ABI Android APK downloads",
+        "Zero ads and offline-first playback"
       ],
       "screenshots": [
         { "label": "Player View", "src": "" },

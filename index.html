@@ -591,6 +591,36 @@
       gap: 14px;
     }
 
+    .platform-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .plat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2.5px 7px;
+      border-radius: 7px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      letter-spacing: 0.01em;
+    }
+
+    .plat-group-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
     .app-icon {
       width: 56px;
       height: 56px;
@@ -1098,11 +1128,18 @@
       return name;
     }
 
+    function platformChipsHtml(platforms = []) {
+      if (!platforms.length) return '';
+      return `<div class="platform-row">${platforms.map(p => `<span class="plat-chip">${p}</span>`).join('')}</div>`;
+    }
+
     function appIconHtml(app, extraStyle = '') {
       const svg = ICONS[app.icon] || ICONS.default;
       const accent = app.accent || '#ea580c';
+      const bg = app.iconBg || accent;
+      const scale = app.iconScale || 1;
       if (app.iconSrc) {
-        return `<div class="app-icon" style="background:${accent};--card-accent:${accent};${extraStyle}"><img src="${app.iconSrc}" alt="${app.name} icon" loading="lazy" onerror="this.remove()" /></div>`;
+        return `<div class="app-icon" style="background:${bg};--card-accent:${accent};${extraStyle}"><img src="${app.iconSrc}?v=2" alt="${app.name} icon" style="transform:scale(${scale});" loading="lazy" onerror="this.remove()" /></div>`;
       }
       return `<div class="app-icon" style="background:linear-gradient(135deg, ${accent}, color-mix(in srgb, ${accent} 70%, #ffffff));--card-accent:${accent};${extraStyle}">${svg}</div>`;
     }
@@ -1163,6 +1200,7 @@
               <div>
                 <div style="font-size:17px;font-weight:800;">${app.name}</div>
                 <div style="font-size:12.5px;color:var(--muted);">${app.tagline}</div>
+                ${platformChipsHtml(app.platforms)}
               </div>
             </div>
             <div class="meta-grid">
@@ -1268,7 +1306,8 @@
               ${appIconHtml(app)}
               <div class="card-body">
                 <div class="app-title">${app.name}</div>
-                <div class="app-cat">${app.category} · ${app.minAndroid || 'Android 7.0+'}</div>
+                <div class="app-cat">${app.category}</div>
+                ${platformChipsHtml(app.platforms)}
               </div>
             </div>
             <div class="app-desc">${app.tagline}</div>
@@ -1315,22 +1354,35 @@
       const app = state.config.apps.find(a => a.id === state.modalAppId);
       if (!app) return;
       const rel = state.releases[app.id];
-      const apks = rel ? rel.assets.filter(a => a.name.toLowerCase().endsWith('.apk')) : [];
+      const allAssets = rel ? (rel.assets || []) : [];
+      const apks = allAssets.filter(a => a.name.toLowerCase().endsWith('.apk'));
+      const desktopAssets = allAssets.filter(a => /\.(zip|exe|msi|appimage|deb|dmg)$/i.test(a.name));
       const rec = pickRecommendedApk(apks);
 
-      const dlHtml = rel && apks.length
+      const dlHtml = rel && (apks.length || desktopAssets.length)
         ? `<div class="dl-panel">
             <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;">
               <strong>Latest Release: ${rel.tag_name}</strong>
               <span style="color:var(--muted);">Updated ${formatDate(rel.published_at)}</span>
             </div>
-            <div class="dl-buttons">
-              ${apks.map(a => `
-                <a class="btn ${rec && a.name === rec.name ? 'btn-primary' : 'btn-secondary'}" href="${a.browser_download_url}" target="_blank" rel="noopener" onclick="showToast('Downloading ${a.name}')">
-                  ${apkLabel(a.name)} · ${formatBytes(a.size)}
-                </a>
-              `).join('')}
-            </div>
+            ${apks.length ? `
+              <div class="plat-group-title">Android APKs</div>
+              <div class="dl-buttons">
+                ${apks.map(a => `
+                  <a class="btn ${rec && a.name === rec.name ? 'btn-primary' : 'btn-secondary'}" href="${a.browser_download_url}" target="_blank" rel="noopener" onclick="showToast('Downloading ${a.name}')">
+                    ${apkLabel(a.name)} · ${formatBytes(a.size)}
+                  </a>
+                `).join('')}
+              </div>` : ''}
+            ${desktopAssets.length ? `
+              <div class="plat-group-title">Desktop Releases</div>
+              <div class="dl-buttons">
+                ${desktopAssets.map(a => `
+                  <a class="btn btn-secondary" href="${a.browser_download_url}" target="_blank" rel="noopener" onclick="showToast('Downloading ${a.name}')">
+                    ${a.name} · ${formatBytes(a.size)}
+                  </a>
+                `).join('')}
+              </div>` : ''}
           </div>`
         : `<div class="dl-panel">
             <div style="font-size:13.5px;color:var(--muted);">
