@@ -599,7 +599,15 @@
       place-items: center;
       color: #fff;
       flex-shrink: 0;
+      overflow: hidden;
       box-shadow: 0 8px 18px color-mix(in srgb, var(--card-accent, #ea580c) 28%, transparent);
+    }
+
+    .app-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .app-title { font-size: 17px; font-weight: 800; line-height: 1.2; letter-spacing: -0.015em; }
@@ -1093,6 +1101,9 @@
     function appIconHtml(app, extraStyle = '') {
       const svg = ICONS[app.icon] || ICONS.default;
       const accent = app.accent || '#ea580c';
+      if (app.iconSrc) {
+        return `<div class="app-icon" style="background:${accent};--card-accent:${accent};${extraStyle}"><img src="${app.iconSrc}" alt="${app.name} icon" loading="lazy" onerror="this.remove()" /></div>`;
+      }
       return `<div class="app-icon" style="background:linear-gradient(135deg, ${accent}, color-mix(in srgb, ${accent} 70%, #ffffff));--card-accent:${accent};${extraStyle}">${svg}</div>`;
     }
 
