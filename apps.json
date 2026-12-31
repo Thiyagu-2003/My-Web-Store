@@ -27,6 +27,20 @@
         "Expense tracker, budgets, PDF scanner, OCR & QR toolkit",
         "Split-per-ABI signed releases for fast in-place updates"
       ],
+      "whatsNew": [
+        "New modern Backup & Restore Status card with live health badge and metric pills",
+        "Added Scheduled Google Drive Backup Reminders (Off / Daily / Weekly / Monthly)",
+        "Added direct Save to Device & Google Drive steps with item count previews",
+        "Moved AES-256-GCM encryption to a background isolate for smooth UI performance",
+        "Added automatic pre-restore safety snapshot with 1-tap Undo toast",
+        "Removed default sample entries from Entertainment Tracker on fresh installs",
+        "Switched to universal persistent release signing for conflict-free updates"
+      ],
+      "dataSafety": [
+        "Offline-first — core tools work entirely on your device",
+        "Zero tracking, zero ads, and zero required accounts",
+        "Optional AES-256-GCM encryption for password vault & backups"
+      ],
       "screenshots": [
         { "label": "Tools Hub (Light Mode)", "src": "./assets/screenshots/toolbox-home-light.jpg" },
         { "label": "Expense Tracker", "src": "./assets/screenshots/toolbox-expenses.jpg" },
@@ -61,6 +75,10 @@
         "Split-ABI Android APKs + portable Windows x64 ZIP",
         "Direct signed updates straight from GitHub Releases"
       ],
+      "dataSafety": [
+        "Zero ads and zero account sign-in required",
+        "Direct signed releases hosted on GitHub Releases"
+      ],
       "screenshots": [
         { "label": "Pulse Music Player Brand", "src": "./assets/screenshots/pulse-banner.png" }
       ]
@@ -87,6 +105,10 @@
         "Smooth local video playback with gesture controls",
         "Universal + split-per-ABI Android APK downloads",
         "Zero ads and offline-first playback"
+      ],
+      "dataSafety": [
+        "Offline-first local video playback",
+        "Zero ads and zero tracking"
       ],
       "screenshots": [
         { "label": "Player View", "src": "" },
