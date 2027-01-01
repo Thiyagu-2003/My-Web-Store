@@ -80,6 +80,14 @@
         "Direct signed releases hosted on GitHub Releases"
       ],
       "screenshots": [
+        { "label": "Online Music & Discovery", "src": "./assets/screenshots/pulse-online-home.jpg" },
+        { "label": "Now Playing", "src": "./assets/screenshots/pulse-now-playing.jpg" },
+        { "label": "Local Music Library", "src": "./assets/screenshots/pulse-local-home.jpg" },
+        { "label": "Podcasts & RSS Feeds", "src": "./assets/screenshots/pulse-podcasts.jpg" },
+        { "label": "Library & Downloads", "src": "./assets/screenshots/pulse-downloads.jpg" },
+        { "label": "Pulse Quick Menu", "src": "./assets/screenshots/pulse-menu.jpg" },
+        { "label": "Customize Home Layout", "src": "./assets/screenshots/pulse-customize-home.jpg" },
+        { "label": "Home Screen Widgets", "src": "./assets/screenshots/pulse-widgets.jpg" },
         { "label": "Pulse Music Player Brand", "src": "./assets/screenshots/pulse-banner.png" }
       ]
     },
