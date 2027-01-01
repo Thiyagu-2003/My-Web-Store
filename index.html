@@ -768,8 +768,9 @@
     /* Play Store–style continuous sections inside modal */
     .ps-stats {
       display: flex;
-      align-items: stretch;
+      align-items: center;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       gap: 0;
       margin: 14px 0 18px;
       padding: 12px 0;
@@ -778,13 +779,16 @@
       scrollbar-width: none;
     }
 
+    .ps-stats::-webkit-scrollbar { display: none; }
+
     .ps-stat {
-      flex: 1;
-      min-width: 108px;
-      padding: 0 14px;
+      flex: 1 0 auto;
+      min-width: 96px;
+      padding: 4px 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       text-align: center;
       gap: 2px;
       border-right: 1px solid var(--border);
