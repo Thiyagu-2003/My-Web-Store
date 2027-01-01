@@ -17,7 +17,7 @@
       "releasesRepo": "Thiyagu-2003/ToolBox-Pro-Releases",
       "packageId": "com.utility.app.utility_tool",
       "minAndroid": "Android 7.0+",
-      "platforms": ["Android", "Windows", "Linux", "Web"],
+      "platforms": ["Android"],
       "privacyUrl": "",
       "description": "A fast, offline-first toolkit with calculators, unit & currency converters, expense tracker, encrypted password vault, PDF & image tools, entertainment watchlist, and selective AES-256 encrypted backups.",
       "features": [
