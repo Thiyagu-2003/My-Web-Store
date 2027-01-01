@@ -122,6 +122,53 @@
         { "label": "Player View", "src": "" },
         { "label": "Media Library", "src": "" }
       ]
+    },
+    {
+      "id": "vaanilai",
+      "name": "Vaanilai",
+      "tagline": "Clean, fast, privacy-first weather app for Android & Windows.",
+      "category": "Weather",
+      "accent": "#0284C7",
+      "icon": "default",
+      "iconSrc": "./assets/icons/vaanilai.png",
+      "iconBg": "#075985",
+      "iconScale": 1.0,
+      "featured": false,
+      "releasesRepo": "Thiyagu-2003/Weather-App-Releases",
+      "packageId": "in.thiyagu.weather_app",
+      "minAndroid": "Android 6.0+ · Windows 10/11",
+      "platforms": ["Android", "Windows"],
+      "privacyUrl": "",
+      "description": "Vaanilai (வானிலை) is a clean, fast, privacy-first weather app powered by Open-Meteo with dynamic atmospheric gradients, 48-hour and 7-day forecasts, saved places, and offline-friendly caching — no ads, no accounts, no tracking.",
+      "features": [
+        "Dynamic atmospheric hero card adapting to live conditions & time of day",
+        "48-hour hourly forecast with smooth temperature curve & rain chance",
+        "7-day outlook with thermal gradient range bars & conditions bento grid",
+        "Save up to 20 cities worldwide with drag-to-reorder & undo delete",
+        "Offline-friendly caching, flexible units (°C/°F, km/h/mph/m/s, mm/in) & themes"
+      ],
+      "whatsNew": [
+        "First public release of Vaanilai (v1.0.0) for Android & Windows",
+        "Dynamic Atmospheric Hero Card with quick-read chips (Feels like, High, Low, Rain chance)",
+        "Smart Weather Insights derived directly from live Open-Meteo forecast data",
+        "48-hour hourly timeline with custom-painted temperature curve & day markers",
+        "7-day forecast with thermal gradient range bars and precipitation probability",
+        "Conditions bento grid with Humidity, UV Index, Cloud Cover, Wind, Pressure, Visibility & Sun Path arc",
+        "Saved Places (up to 20 cities) with drag-to-reorder, undo delete & offline caching",
+        "New sky-slate app icon across Android and Windows"
+      ],
+      "dataSafety": [
+        "No account, no sign-in, no ads, and no analytics or tracking",
+        "Local-only storage for saved places, settings, and cached forecasts",
+        "Optional coarse location requested only when you tap Use current location",
+        "Weather data fetched directly from Open-Meteo (CC BY 4.0)"
+      ],
+      "screenshots": [
+        { "label": "Live Weather Overview", "src": "./assets/screenshots/vaanilai-home.jpg" },
+        { "label": "48-Hour & 7-Day Forecast", "src": "./assets/screenshots/vaanilai-forecast.jpg" },
+        { "label": "Saved Places", "src": "./assets/screenshots/vaanilai-places.jpg" },
+        { "label": "Units, Theme & Privacy", "src": "./assets/screenshots/vaanilai-settings.jpg" }
+      ]
     }
   ]
 }
