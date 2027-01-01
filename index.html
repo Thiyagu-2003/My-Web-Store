@@ -1457,8 +1457,51 @@
     function apkLabel(name) {
       if (name.includes('arm64-v8a')) return 'arm64-v8a (Recommended)';
       if (name.includes('armeabi-v7a')) return 'armeabi-v7a (32-bit)';
+      if (name.includes('universal')) return 'Universal APK';
       if (name.includes('x86_64')) return 'x86_64 (Emulator)';
+      if (name.includes('x86')) return 'x86 (Emulator)';
       return name;
+    }
+
+    function getDesktopAssets(assets = []) {
+      return assets.filter(a => /\.(zip|exe|msi|appimage|deb|dmg)$/i.test(a.name));
+    }
+
+    function desktopPlatform(name = '') {
+      const n = name.toLowerCase();
+      if (n.includes('windows') || n.includes('win') || /\.(exe|msi)$/i.test(n)) return 'Windows';
+      if (n.includes('linux') || /\.(appimage|deb)$/i.test(n)) return 'Linux';
+      if (n.includes('macos') || n.includes('mac') || /\.dmg$/i.test(n)) return 'macOS';
+      return 'Desktop';
+    }
+
+    function desktopLabel(name = '') {
+      const plat = desktopPlatform(name);
+      const arch = /x64|amd64|x86_64/i.test(name) ? ' x64' : (/arm64|aarch64/i.test(name) ? ' ARM64' : '');
+      const kind = /\.zip$/i.test(name) ? ' (ZIP)' : (/\.exe$/i.test(name) ? ' (EXE)' : (/\.msi$/i.test(name) ? ' (MSI)' : ''));
+      return `${plat}${arch}${kind}`;
+    }
+
+    function detectPlatformsFromAssets(assets = []) {
+      const found = [];
+      const add = p => { if (!found.includes(p)) found.push(p); };
+      for (const a of assets) {
+        const n = (a.name || '').toLowerCase();
+        if (n.endsWith('.apk')) add('Android');
+        else if (/\.(zip|exe|msi|appimage|deb|dmg)$/i.test(n)) {
+          const p = desktopPlatform(n);
+          if (p !== 'Desktop') add(p);
+        }
+      }
+      return found;
+    }
+
+    function getDisplayPlatforms(app, rel) {
+      if (rel && rel.assets && rel.assets.length) {
+        const detected = detectPlatformsFromAssets(rel.assets);
+        if (detected.length) return detected;
+      }
+      return app.platforms || ['Android'];
     }
 
     function platformChipsHtml(platforms = []) {
@@ -1511,6 +1554,8 @@
       document.documentElement.style.setProperty('--spot', app.accent || '#ea580c');
       const rel = state.releases[app.id];
       const rec = rel ? pickRecommendedApk(rel.assets) : null;
+      const desktopAssets = rel ? getDesktopAssets(rel.assets) : [];
+      const plats = getDisplayPlatforms(app, rel);
 
       document.getElementById('heroWrap').innerHTML = `
         <div class="hero">
@@ -1523,6 +1568,7 @@
                 ? `<a class="btn btn-primary" href="${rec.browser_download_url}" target="_blank" rel="noopener" onclick="showToast('Downloading ${app.name} ${rel.tag_name}')">Download APK (${rel.tag_name})</a>`
                 : `<button class="btn btn-primary" onclick="openApp('${app.id}')">Explore ${app.name}</button>`
               }
+              ${desktopAssets.slice(0, 1).map(d => `<a class="btn btn-secondary" href="${d.browser_download_url}" target="_blank" rel="noopener" onclick="showToast('Downloading ${d.name}')">${desktopLabel(d.name)}</a>`).join('')}
               <button class="btn btn-secondary" onclick="openApp('${app.id}', 'screenshots')">Screenshots</button>
               <button class="btn btn-secondary" onclick="shareApp(event, '${app.id}')">Copy Link</button>
             </div>
@@ -1533,7 +1579,7 @@
               <div>
                 <div style="font-size:17px;font-weight:800;">${app.name}</div>
                 <div style="font-size:12.5px;color:var(--muted);">${app.tagline}</div>
-                ${platformChipsHtml(app.platforms)}
+                ${platformChipsHtml(plats)}
               </div>
             </div>
             <div class="meta-grid">
@@ -1630,9 +1676,14 @@
       grid.innerHTML = list.map((app, i) => {
         const rel = state.releases[app.id];
         const rec = rel ? pickRecommendedApk(rel.assets) : null;
+        const desktopAssets = rel ? getDesktopAssets(rel.assets) : [];
+        const plats = getDisplayPlatforms(app, rel);
         const badge = rel
           ? `<span class="badge live">${rel.tag_name}</span>`
           : `<span class="badge">${app.releasesRepo ? 'No release yet' : 'Coming soon'}</span>`;
+        const dlText = rec
+          ? (desktopAssets.length ? `APK · ${formatBytes(rec.size)} + ${desktopPlatform(desktopAssets[0].name)}` : `APK · ${formatBytes(rec.size)}`)
+          : (desktopAssets.length ? `${desktopLabel(desktopAssets[0].name)} · ${formatBytes(desktopAssets[0].size)}` : 'Open');
         return `
           <article class="card" style="--card-accent:${app.accent || '#ea580c'};animation-delay:${i * 45}ms" onclick="openApp('${app.id}')">
             <div class="card-top">
@@ -1640,7 +1691,7 @@
               <div class="card-body">
                 <div class="app-title">${app.name}</div>
                 <div class="app-cat">${app.category}</div>
-                ${platformChipsHtml(app.platforms)}
+                ${platformChipsHtml(plats)}
               </div>
             </div>
             <div class="app-desc">${app.tagline}</div>
@@ -1649,7 +1700,7 @@
               <div class="card-actions">
                 <button class="mini-btn" onclick="shareApp(event, '${app.id}')" title="Copy app link">Share</button>
                 <span class="mini-btn" style="color:var(--card-accent);border-color:color-mix(in srgb, var(--card-accent) 35%, var(--border));">
-                  ${rec ? `APK · ${formatBytes(rec.size)}` : 'Open'}
+                  ${dlText}
                 </span>
               </div>
             </div>
@@ -1702,7 +1753,8 @@
       const rel = state.releases[app.id];
       const allAssets = rel ? (rel.assets || []) : [];
       const apks = allAssets.filter(a => a.name.toLowerCase().endsWith('.apk'));
-      const desktopAssets = allAssets.filter(a => /\.(zip|exe|msi|appimage|deb|dmg)$/i.test(a.name));
+      const desktopAssets = getDesktopAssets(allAssets);
+      const plats = getDisplayPlatforms(app, rel);
       const rec = pickRecommendedApk(apks);
       const otherApks = apks.filter(a => !rec || a.name !== rec.name);
 
@@ -1732,31 +1784,21 @@
         ? `<ul class="ps-bullet-list">${app.whatsNew.map(item => `<li><span class="ps-bullet-dot"></span><span>${item}</span></li>`).join('')}</ul>`
         : (rel && rel.body ? renderReleaseNotesList(rel.body) : `<p style="font-size:13.5px;color:var(--muted);">Latest release notes sync automatically from GitHub Releases.</p>`);
 
-      const altDownloadsCount = otherApks.length + desktopAssets.length;
+      const altDownloadsCount = otherApks.length;
       const altDownloadsHtml = altDownloadsCount > 0
         ? `<details class="ps-alt-dl">
             <summary>
-              <span>Other downloads (${altDownloadsCount}) — 32-bit, Emulator${desktopAssets.length ? ', Desktop' : ''}</span>
+              <span>Other Android downloads (${altDownloadsCount}) — 32-bit, Universal, Emulator</span>
               <span>▾</span>
             </summary>
-            ${otherApks.length ? `
-              <div class="plat-group-title">Other Android Architectures</div>
-              <div class="dl-buttons" style="margin-top:6px;">
-                ${otherApks.map(a => `
-                  <a class="btn btn-secondary" href="${a.browser_download_url}" target="_blank" rel="noopener" onclick="showToast('Downloading ${a.name}')">
-                    ${apkLabel(a.name)} · ${formatBytes(a.size)}
-                  </a>
-                `).join('')}
-              </div>` : ''}
-            ${desktopAssets.length ? `
-              <div class="plat-group-title" style="margin-top:10px;">Desktop Releases</div>
-              <div class="dl-buttons" style="margin-top:6px;">
-                ${desktopAssets.map(a => `
-                  <a class="btn btn-secondary" href="${a.browser_download_url}" target="_blank" rel="noopener" onclick="showToast('Downloading ${a.name}')">
-                    ${a.name} · ${formatBytes(a.size)}
-                  </a>
-                `).join('')}
-              </div>` : ''}
+            <div class="plat-group-title">Other Android Architectures</div>
+            <div class="dl-buttons" style="margin-top:6px;">
+              ${otherApks.map(a => `
+                <a class="btn btn-secondary" href="${a.browser_download_url}" target="_blank" rel="noopener" onclick="showToast('Downloading ${a.name}')">
+                  ${apkLabel(a.name)} · ${formatBytes(a.size)}
+                </a>
+              `).join('')}
+            </div>
           </details>`
         : '';
 
@@ -1797,8 +1839,8 @@
             <div class="ps-stat-lbl">Requires</div>
           </div>
           <div class="ps-stat">
-            <div class="ps-stat-val">${(app.platforms || ['Android']).length} Platforms</div>
-            <div class="ps-stat-lbl">${(app.platforms || ['Android']).slice(0, 2).join(' · ')}</div>
+            <div class="ps-stat-val">${plats.length} ${plats.length === 1 ? 'Platform' : 'Platforms'}</div>
+            <div class="ps-stat-lbl">${plats.join(' · ')}</div>
           </div>
         </div>
 
@@ -1813,6 +1855,12 @@
                  ${app.releasesRepo ? `No release yet on ${app.releasesRepo}` : 'Coming soon'}
                </div>`
           }
+          ${desktopAssets.map(a => `
+            <a class="btn btn-secondary" href="${a.browser_download_url}" target="_blank" rel="noopener" onclick="showToast('Downloading ${a.name}')">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+              ${desktopLabel(a.name)} · ${formatBytes(a.size)}
+            </a>
+          `).join('')}
           <button class="btn btn-secondary" onclick="shareApp(event, '${app.id}')">Share</button>
           ${app.privacyUrl ? `<a class="btn btn-secondary" href="${app.privacyUrl}" target="_blank" rel="noopener">Privacy</a>` : ''}
         </div>
@@ -1846,7 +1894,7 @@
             <span class="ps-sub">${app.category}</span>
           </div>
           <p style="font-size:14.5px;color:var(--muted);">${app.description}</p>
-          ${platformChipsHtml(app.platforms)}
+          ${platformChipsHtml(plats)}
           ${(app.features || []).length ? `
             <ul class="feature-list">
               ${app.features.map(f => `<li>${CHECK_SVG}<span>${f}</span></li>`).join('')}

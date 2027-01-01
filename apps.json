@@ -66,7 +66,7 @@
       "releasesRepo": "Thiyagu-2003/Pulse-Releases",
       "packageId": "",
       "minAndroid": "Android 7.0+ · Windows x64",
-      "platforms": ["Android", "Windows", "Linux", "Web"],
+      "platforms": ["Android", "Windows"],
       "privacyUrl": "",
       "description": "Pulse is a clean, lightweight music player available on Android and Windows with smooth playback, modern dark UI, and direct release updates synced automatically from GitHub.",
       "features": [
