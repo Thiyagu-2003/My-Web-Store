@@ -103,7 +103,7 @@
       "iconScale": 1.08,
       "featured": false,
       "releasesRepo": "Thiyagu-2003/OpenPlay-Releases",
-      "packageId": "",
+      "packageId": "org.openplay.videoplayer",
       "minAndroid": "Android 7.0+",
       "platforms": ["Android"],
       "privacyUrl": "",
