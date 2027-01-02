@@ -60,7 +60,7 @@
       "accent": "#8B5CF6",
       "icon": "pulse",
       "iconSrc": "./assets/icons/pulse.png",
-      "iconBg": "#0B0D14",
+      "iconBg": "#F4F5FB",
       "iconScale": 1.0,
       "featured": false,
       "releasesRepo": "Thiyagu-2003/Pulse-Releases",

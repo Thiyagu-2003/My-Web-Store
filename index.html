@@ -1519,7 +1519,7 @@
       const bg = app.iconBg || accent;
       const scale = app.iconScale || 1;
       if (app.iconSrc) {
-        return `<div class="app-icon" style="background:${bg};--card-accent:${accent};${extraStyle}"><img src="${app.iconSrc}?v=2" alt="${app.name} icon" style="transform:scale(${scale});" loading="lazy" onerror="this.remove()" /></div>`;
+        return `<div class="app-icon" style="background:${bg};--card-accent:${accent};${extraStyle}"><img src="${app.iconSrc}?v=3" alt="${app.name} icon" style="transform:scale(${scale});" loading="lazy" onerror="this.remove()" /></div>`;
       }
       return `<div class="app-icon" style="background:linear-gradient(135deg, ${accent}, color-mix(in srgb, ${accent} 70%, #ffffff));--card-accent:${accent};${extraStyle}">${svg}</div>`;
     }
@@ -1771,7 +1771,7 @@
                 <div class="shot-card ${isBanner ? 'wide' : ''}" onclick="openLightbox('${app.id}', ${i})">
                   <div class="shot ${s.src ? '' : 'placeholder'}">
                     ${s.src
-                      ? `<img src="${s.src}" alt="${s.label}" loading="lazy" />
+                      ? `<img src="${s.src}?v=3" alt="${s.label}" loading="lazy" />
                          <span class="shot-zoom-badge">
                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
                          </span>`
@@ -1971,11 +1971,11 @@
       document.getElementById('lightboxCount').textContent = `${state.lightboxIndex + 1} / ${state.lightboxShots.length}`;
       document.getElementById('lightboxLabel').textContent = shot.label;
       document.getElementById('lightboxStage').innerHTML = shot.src
-        ? `<img src="${shot.src}" alt="${shot.label}" />`
+        ? `<img src="${shot.src}?v=3" alt="${shot.label}" />`
         : `<div style="color:#e2e8f0;text-align:center;padding:24px;"><div style="font-size:18px;font-weight:700;margin-bottom:6px;">${shot.label}</div><div style="font-size:13px;opacity:0.7;">Add an image path in apps.json to display it here.</div></div>`;
       document.getElementById('lightboxThumbs').innerHTML = state.lightboxShots.map((s, i) => `
         <button class="lb-thumb ${i === state.lightboxIndex ? 'active' : ''}" onclick="state.lightboxIndex=${i};renderLightbox()" title="${s.label}">
-          ${s.src ? `<img src="${s.src}" alt="${s.label}" />` : ''}
+          ${s.src ? `<img src="${s.src}?v=3" alt="${s.label}" />` : ''}
         </button>
       `).join('');
     }
