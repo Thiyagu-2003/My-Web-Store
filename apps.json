@@ -64,7 +64,7 @@
       "iconScale": 1.0,
       "featured": false,
       "releasesRepo": "Thiyagu-2003/Pulse-Releases",
-      "packageId": "",
+      "packageId": "com.pulse.music",
       "minAndroid": "Android 7.0+ · Windows x64",
       "platforms": ["Android", "Windows"],
       "privacyUrl": "",
