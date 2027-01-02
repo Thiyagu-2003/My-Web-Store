@@ -169,6 +169,45 @@
         { "label": "Saved Places", "src": "./assets/screenshots/vaanilai-places.jpg" },
         { "label": "Units, Theme & Privacy", "src": "./assets/screenshots/vaanilai-settings.jpg" }
       ]
+    },
+    {
+      "id": "lifetracker",
+      "name": "LifeTracker",
+      "tagline": "All-in-one life manager: tasks, money, habits, GPS fitness & workouts.",
+      "category": "Productivity",
+      "accent": "#6C63FF",
+      "icon": "default",
+      "iconSrc": "",
+      "iconBg": "#14122B",
+      "iconScale": 1.0,
+      "featured": true,
+      "releasesRepo": "Thiyagu-2003/LifeTracker-Releases",
+      "packageId": "com.example.lifetrack",
+      "minAndroid": "Android 8.0+",
+      "platforms": ["Android"],
+      "privacyUrl": "",
+      "description": "LifeTracker combines smart task management, expense & budget analytics, habit streaks, rewards, notes, unified calendar, GPS route tracking with playback, workout logging, and BMI insights in one modern Material 3 app.",
+      "features": [
+        "Life & Physical dual-mode dashboard with Material 3 vector icons",
+        "Task manager, expense tracker, habit streaks, rewards & notes",
+        "Live GPS activity map with route history, playback & Ghost Runner",
+        "Workout logger with rest timer, volume tracking & exercise library",
+        "Split-per-ABI signed releases with data-safe in-app self-updates"
+      ],
+      "whatsNew": [
+        "Modernized full-app UI with crisp Material 3 vector icons",
+        "Added balance privacy toggle and tabular numerals on Dashboard",
+        "Upgraded Physical Today with 7-day step bar chart and session resume banner",
+        "Added Workout Rest Timer (60s/90s/120s), volume readout & previous-session hints",
+        "Added floating GPS status HUD and Walk/Run/Cycle switcher on Activity map",
+        "Added permanent release signing and data-safe in-app self-updater"
+      ],
+      "dataSafety": [
+        "Offline-first local Hive database with optional Firebase cloud sync",
+        "Persistent release signing for conflict-free, zero-data-loss updates",
+        "Direct signed APKs hosted on GitHub Releases"
+      ],
+      "screenshots": []
     }
   ]
 }
